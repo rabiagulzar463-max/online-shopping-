@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #005F38;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #0D7A4B;
+  --color-on-primary-container: #FFFFFF;
+  --color-secondary: #446650;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #C5ECD0;
+  --color-on-secondary-container: #143723;
+  --color-tertiary: #B45309;
+  --color-on-tertiary: #FFFFFF;
+  --color-tertiary-container: #FEF3C7;
+  --color-on-tertiary-container: #78350F;
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FFDAD6;
+  --color-on-error-container: #93000A;
+  --color-success: #0D7A4B;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #D3FADE;
+  --color-on-success-container: #003920;
+  --color-background: #F6FBF4;
+  --color-on-background: #181D19;
+  --color-surface: #F6FBF4;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #F0F5EE;
+  --color-surface-container: #EAEFE8;
+  --color-surface-container-high: #E5E9E3;
+  --color-on-surface: #181D19;
+  --color-surface-variant: #DAE6DA;
+  --color-on-surface-variant: #3F4941;
+  --color-outline: #6F7A71;
+  --color-outline-variant: #BECABF;
+  --color-inverse-surface: #2C322D;
+  --color-inverse-on-surface: #EDF2EB;
+
+  --font-display: "Instrument Sans", "Noto Sans Arabic", sans-serif;
+  --font-headline: "Instrument Sans", "Noto Sans Arabic", sans-serif;
+  --font-title: "Instrument Sans", "Noto Sans Arabic", sans-serif;
+  --font-body: "Alata", "Noto Sans Arabic", sans-serif;
+  --font-label: "Instrument Sans", "Noto Sans Arabic", sans-serif;
+  --font-mono: "Source Code Pro", monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    font-family: var(--font-body);
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.material-symbols-filled {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.text-display-lg {
+  font-size: 44px;
+  line-height: 52px;
+  letter-spacing: -0.5px;
+  font-weight: 700;
+}
+
+.text-display-lg-mobile {
+  font-size: 30px;
+  line-height: 36px;
+  letter-spacing: -0.25px;
+  font-weight: 700;
+}
+
+.text-headline-lg {
+  font-size: 32px;
+  line-height: 40px;
+  letter-spacing: -0.25px;
+  font-weight: 700;
+}
+
+.text-headline-md {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+}
+
+.text-title-lg {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+}
+
+.text-title-md {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.text-body-lg {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+}
+
+.text-body-md {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+
+.text-label-lg {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  font-weight: 600;
+}
+
+.text-label-md {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+}
+
+.text-mono-md {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,447 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Shopping — Campus Storefront for Pakistani University Students</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5ede9e42f10eaf96===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#005F38',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#0D7A4B',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#446650',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#C5ECD0',
+        'on-secondary-container': '#143723',
+        'tertiary': '#B45309',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FEF3C7',
+        'on-tertiary-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'success': '#0D7A4B',
+        'on-success': '#FFFFFF',
+        'success-container': '#D3FADE',
+        'on-success-container': '#003920',
+        'background': '#F6FBF4',
+        'on-background': '#181D19',
+        'surface': '#F6FBF4',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F0F5EE',
+        'surface-container': '#EAEFE8',
+        'surface-container-high': '#E5E9E3',
+        'on-surface': '#181D19',
+        'surface-variant': '#DAE6DA',
+        'on-surface-variant': '#3F4941',
+        'outline': '#6F7A71',
+        'outline-variant': '#BECABF',
+        'inverse-surface': '#2C322D',
+        'inverse-on-surface': '#EDF2EB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Alata&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Utility Bar -->
+    <div class="bg-primary text-on-primary py-2 px-gutter-lg">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-sm">
+        <p class="font-label text-label-md" data-i18n="promo_bar">
+          Cash on Delivery across 45+ Pakistan Universities • Use code <span class="font-mono underline">CAMPUS20</span> for 20% off
+        </p>
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" id="lang-toggle" onclick="toggleLanguage()" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md hover:opacity-90 transition-opacity duration-state-change">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">translate</span>
+            <span id="lang-label">EN / اردو</span>
+          </button>
+          <a href="../auth/LoginSignUp.html" class="font-label text-label-md hover:underline" data-i18n="sign_in">Sign In</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shared Header -->
+    <header class="sticky top-0 z-40 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-3.5 flex flex-wrap items-center justify-between gap-gutter-md">
+        <a href="../home/HomePage.html" class="flex items-center gap-gutter-sm shrink-0">
+          <span class="w-10 h-10 rounded-full bg-primary text-on-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-on-surface leading-none" data-i18n="brand">Smart Shopping</span>
+            <span class="font-label text-label-md text-primary" data-i18n="tagline">Campus Store PK</span>
+          </div>
+        </a>
+
+        <form action="../listing/ProductListing.html" method="get" class="flex-1 max-w-md hidden md:flex items-center relative">
+          <span class="material-symbols-outlined text-outline absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" name="q" placeholder="Search backpacks, earbuds, study lamps..." class="w-full rounded-full bg-surface-container-low border border-outline-variant pl-10 pr-4 py-2 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+        </form>
+
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-gutter-md">
+          <a href="../home/HomePage.html" class="px-3.5 py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-lg" data-i18n="nav_home">Home</a>
+          <a href="../categories/ProductCategories.html" class="px-3.5 py-1.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change" data-i18n="nav_categories">Categories</a>
+          <a href="../listing/ProductListing.html" class="px-3.5 py-1.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change" data-i18n="nav_shop">Shop</a>
+          <a href="../tracking/OrderTracking.html" class="px-3.5 py-1.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change" data-i18n="nav_track">Track Order</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../wishlist/Wishlist.html" aria-label="Wishlist" class="relative w-10 h-10 rounded-full bg-surface-container-low border border-outline-variant inline-flex items-center justify-center text-on-surface hover:border-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite</span>
+            <span class="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-primary text-on-primary font-label text-label-md inline-flex items-center justify-center tabular-nums">3</span>
+          </a>
+          <a href="../cart/ShoppingCart.html" aria-label="Shopping Cart" class="relative w-10 h-10 rounded-full bg-surface-container-low border border-outline-variant inline-flex items-center justify-center text-on-surface hover:border-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_cart</span>
+            <span id="header-cart-count" class="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-primary text-on-primary font-label text-label-md inline-flex items-center justify-center tabular-nums">2</span>
+          </a>
+          <a href="../profile/CustomerProfile.html" aria-label="Customer Profile" class="w-10 h-10 rounded-full border border-outline-variant overflow-hidden hover:border-primary transition-colors duration-state-change">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAP5scBwY3uPlkt59rNMsBMt8_Fp-i6qeFPrj4LsWKyBGzio2h0MiEGMmHx0cCtFywHqE_aXoW9wjcxP1wsd6unmUX5abWvt-ZTdZlWukUl3tsb1Paoz3viYfJhPDovm4GR5zUclXz5dnvRPobRL5D31-OgEM56AMfeiKJmKF3hGVl5yPwQKmLlC_7MW5SQhjN-Bj8sPmnI7Wjr5prIbgH3cf8340ROIVEUXH1kxROiDKi53up-fAGJ" alt="Student Profile" class="w-full h-full object-cover" data-stitch-original-src="6396a03ef29f444e===../../images/avatar_student.jpg">
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-section">
+
+      <!-- Category Strip Above Hero -->
+      <section aria-label="Quick Categories" class="flex items-center gap-gutter-sm overflow-x-auto pb-1">
+        <a href="../listing/ProductListing.html" class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+          <span>All Campus Deals</span>
+        </a>
+        <a href="../listing/ProductListing.html?cat=tech" class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface hover:border-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">headphones</span>
+          <span>Study Tech</span>
+        </a>
+        <a href="../listing/ProductListing.html?cat=bags" class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface hover:border-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">backpack</span>
+          <span>Backpacks</span>
+        </a>
+        <a href="../listing/ProductListing.html?cat=stationery" class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface hover:border-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">edit_note</span>
+          <span>Stationery</span>
+        </a>
+        <a href="../listing/ProductListing.html?cat=hostel" class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface hover:border-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">light</span>
+          <span>Hostel Essentials</span>
+        </a>
+        <a href="../listing/ProductListing.html?cat=apparel" class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface hover:border-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">checkroom</span>
+          <span>University Apparel</span>
+        </a>
+      </section>
+
+      <!-- Hero Banner -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
+        <div class="lg:col-span-6 p-gutter-xl lg:p-section flex flex-col gap-gutter-md">
+          <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-md">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">local_offer</span>
+            <span>Semester Starter Sale • Up to 35% Off</span>
+          </div>
+          <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface text-balance" data-i18n="hero_title">
+            Smart gear for Pakistani university life.
+          </h1>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose" data-i18n="hero_sub">
+            Shop verified campus essentials in PKR with Cash on Delivery to your hostel or home via TCS, Leopards, and Trax.
+          </p>
+          <div class="flex flex-wrap items-center gap-gutter-md pt-2">
+            <a href="../listing/ProductListing.html" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+              <span data-i18n="shop_now">Shop Student Deals</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a href="../categories/ProductCategories.html" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-lg hover:border-primary transition-colors duration-state-change">
+              <span>Browse Categories</span>
+            </a>
+          </div>
+          <div class="grid grid-cols-3 gap-gutter-md pt-4 border-t border-outline-variant">
+            <div>
+              <p class="font-headline text-title-lg text-primary tabular-nums">100% COD</p>
+              <p class="font-body text-label-md text-on-surface-variant">Pay at doorstep</p>
+            </div>
+            <div>
+              <p class="font-headline text-title-lg text-primary tabular-nums">2–3 Days</p>
+              <p class="font-body text-label-md text-on-surface-variant">Courier delivery</p>
+            </div>
+            <div>
+              <p class="font-headline text-title-lg text-primary tabular-nums">PKR 1,500+</p>
+              <p class="font-body text-label-md text-on-surface-variant">Free shipping</p>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-6 h-full min-h-72 bg-surface-container-low">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB-L45gU3fM7_uI-BSt2or0s1Qzg4GVCd3gD1x_m7wWDC7QrS-4Et_BUJP9HebL29coHgSkGp-C-bEvlrWHv_XNfN-nMQ_69Bfip9gpc57oxyoNlBXURjmXeIoePeEU-eU8Y_FV2TjrW6esV2dZ81t27anH50kKPZ3tij4A22tnwvkyQ_BEtiHE-1dprPzKfsR65J4ELIecZ4034mp6RnvnYie4hANaKWnFPEfxcmS8QGA0eGrHS3lGg8P_iAQ" alt="Pakistani university students on campus with laptops and backpacks" class="w-full h-full object-cover" data-stitch-original-src="cca828a0383fdc2b===../../images/hero_campus_shopping.jpg">
+        </div>
+      </section>
+
+      <!-- Seasonal Coupon Banner -->
+      <section class="bg-secondary-container text-on-secondary-container rounded-lg p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <span class="w-12 h-12 rounded-full bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">confirmation_number</span>
+          </span>
+          <div>
+            <h2 class="font-headline text-title-lg">Winter Semester Offer — Flat 20% Off Orders Above PKR 3,000</h2>
+            <p class="font-body text-body-md">Valid for LUMS, NUST, FAST, UET, IBA, and all verified student accounts.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="px-4 py-2 rounded-full bg-surface-container-lowest border border-outline-variant font-mono text-mono-md text-primary">CAMPUS20</span>
+          <a href="../cart/ShoppingCart.html" class="px-5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">Apply in Cart</a>
+        </div>
+      </section>
+
+      <!-- Featured Student Essentials Grid -->
+      <section class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface">Trending on Campus</h2>
+            <p class="font-body text-body-md text-on-surface-variant">Student-rated essentials priced in Pakistani Rupees (PKR)</p>
+          </div>
+          <a href="../listing/ProductListing.html" class="inline-flex items-center gap-1 font-label text-label-lg text-primary hover:underline">
+            <span>View all products</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <!-- Card 1 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full hover:border-primary transition-colors duration-state-change">
+            <a href="../details/ProductDetails.html" class="p-gutter-md flex flex-col gap-gutter-sm flex-1">
+              <div class="relative aspect-square rounded bg-surface-container-low overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBgkD7ej9i_RK-KjFlXbeEgHGvKT5eomIybn-zrvLVENnsMl_VFaCWgmYThFxqrOruHRwa6dUPPMHLXv579YhCASS5X4YxgZcw_MrDakfOTrxBSQ1aZhiCCNA7XW96ZLVkbC1-89ttH6hJpcIdhs2_QcAx6141QUjxqAheHoAMagkEocuAd0eytAllMw5379PYrkyg_juTw1f1owgChYK7ESTlhRnGgZtAtzdl7YuADckyuFdAmRg" alt="Campus Laptop Backpack 15.6 inch" class="w-full h-full object-cover" data-stitch-original-src="e799b9dc97c03d5c===../../images/prod_backpack.jpg">
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-md">-20%</span>
+              </div>
+              <div class="flex items-center gap-1 text-tertiary font-label text-label-md tabular-nums">
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span>4.9 (142)</span>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface">Campus Laptop Backpack 15.6&#34;</h3>
+              <div class="flex items-baseline gap-gutter-sm mt-auto">
+                <span class="font-headline text-title-lg text-primary tabular-nums">PKR 3,250</span>
+                <span class="font-body text-body-md text-on-surface-variant line-through tabular-nums">PKR 4,100</span>
+              </div>
+            </a>
+            <footer class="p-gutter-md pt-0 flex items-center gap-gutter-sm">
+              <a href="../cart/ShoppingCart.html" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">Add to Cart</a>
+              <a href="../wishlist/Wishlist.html" aria-label="Save to wishlist" class="w-10 h-10 inline-flex items-center justify-center rounded-full border border-outline-variant text-on-surface-variant hover:text-primary hover:border-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Card 2 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full hover:border-primary transition-colors duration-state-change">
+            <a href="../details/ProductDetails.html" class="p-gutter-md flex flex-col gap-gutter-sm flex-1">
+              <div class="relative aspect-square rounded bg-surface-container-low overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBto-Or7QE4qJup5iPZkDX_VaD8E4Hkm50h6tKwTP-Fofp6AfgoFYDqTAUKd-HkzRlUrysfjcElRexlLU_H2PwWam12EY8dBilWIh0y_1q_7z726L8OtvlXjWPKHl6J8O919vgtAUmoe0XUC7LnthYDXLNCgTj2zmkv-C-sl7iklxr8-kYk3qh9owWxMP76FK2_6FPS3Kju-dq3qg0B6zeSECKvkepcYOCZvjEU0WLXBlDs9T39" alt="Pro Buds ANC Wireless Earbuds" class="w-full h-full object-cover" data-stitch-original-src="2de3513d697f3989===../../images/prod_earbuds.jpg">
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md">Best Seller</span>
+              </div>
+              <div class="flex items-center gap-1 text-tertiary font-label text-label-md tabular-nums">
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span>4.7 (98)</span>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface">Pro Buds ANC Wireless Earbuds</h3>
+              <div class="flex items-baseline gap-gutter-sm mt-auto">
+                <span class="font-headline text-title-lg text-primary tabular-nums">PKR 4,490</span>
+                <span class="font-body text-body-md text-on-surface-variant line-through tabular-nums">PKR 5,500</span>
+              </div>
+            </a>
+            <footer class="p-gutter-md pt-0 flex items-center gap-gutter-sm">
+              <a href="../cart/ShoppingCart.html" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">Add to Cart</a>
+              <a href="../wishlist/Wishlist.html" aria-label="Save to wishlist" class="w-10 h-10 inline-flex items-center justify-center rounded-full border border-outline-variant text-on-surface-variant hover:text-primary hover:border-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Card 3 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full hover:border-primary transition-colors duration-state-change">
+            <a href="../details/ProductDetails.html" class="p-gutter-md flex flex-col gap-gutter-sm flex-1">
+              <div class="relative aspect-square rounded bg-surface-container-low overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrARqb22pN5AMgvitUkhrMz3lPqBWGxv89a9nPAFrZYeDfxmZfNLkzFoLkwSDOhZ-hM7S1BAAk8K0C8BKXo8wCRz0NuFD4PL-IdlmXEE90XZvmmr2RO55VR5eN8YbxchVUqfV3CLanqiWQKT9KR23EWgU6OpkUjFAGt-usnX6KNKpNA4GfCi1aaiqk6Z1ay3Ry7HbEC13RG7GcTkz8Ocq6lradGMblteiJ50BqrYvdVncSoV" alt="Foldable LED Study Desk Lamp" class="w-full h-full object-cover" data-stitch-original-src="ecd6fd04e1d58514===../../images/prod_lamp.jpg">
+              </div>
+              <div class="flex items-center gap-1 text-tertiary font-label text-label-md tabular-nums">
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span>4.8 (64)</span>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface">Foldable LED Study Desk Lamp</h3>
+              <div class="flex items-baseline gap-gutter-sm mt-auto">
+                <span class="font-headline text-title-lg text-primary tabular-nums">PKR 2,150</span>
+              </div>
+            </a>
+            <footer class="p-gutter-md pt-0 flex items-center gap-gutter-sm">
+              <a href="../cart/ShoppingCart.html" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">Add to Cart</a>
+              <a href="../wishlist/Wishlist.html" aria-label="Save to wishlist" class="w-10 h-10 inline-flex items-center justify-center rounded-full border border-outline-variant text-on-surface-variant hover:text-primary hover:border-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Card 4 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full hover:border-primary transition-colors duration-state-change">
+            <a href="../details/ProductDetails.html" class="p-gutter-md flex flex-col gap-gutter-sm flex-1">
+              <div class="relative aspect-square rounded bg-surface-container-low overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDaIYBWx9cSNtfpQmLVz1K6hYIwnRdBKzeydsIH4nD6tuvpzm_SmO46nluvwt5SvQxRAJx7YDossnnsGWisw0yDzDbjhRKVdR-vXp90vbHiN6-BkDYg3ROphPM1xoXky42wX--09msccJQ0RU7CbQT9zJIf0xIzm1kBebnT7vwedejbo3w8W-UKOWj3vecxj2FV2UV88hGGXdqDLXa-ws6impi7-x6WmZ9FwiuLNfsCVfbW0J6mPA" alt="75% Wireless Mechanical Keyboard" class="w-full h-full object-cover" data-stitch-original-src="82efd8da2e549e24===../../images/prod_keyboard.jpg">
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-md">-15%</span>
+              </div>
+              <div class="flex items-center gap-1 text-tertiary font-label text-label-md tabular-nums">
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span>4.9 (81)</span>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface">Mechanical Keyboard 75%</h3>
+              <div class="flex items-baseline gap-gutter-sm mt-auto">
+                <span class="font-headline text-title-lg text-primary tabular-nums">PKR 7,850</span>
+                <span class="font-body text-body-md text-on-surface-variant line-through tabular-nums">PKR 9,200</span>
+              </div>
+            </a>
+            <footer class="p-gutter-md pt-0 flex items-center gap-gutter-sm">
+              <a href="../cart/ShoppingCart.html" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">Add to Cart</a>
+              <a href="../wishlist/Wishlist.html" aria-label="Save to wishlist" class="w-10 h-10 inline-flex items-center justify-center rounded-full border border-outline-variant text-on-surface-variant hover:text-primary hover:border-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite</span>
+              </a>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-surface-container-lowest border-t border-outline-variant mt-auto">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-xl grid grid-cols-1 md:grid-cols-4 gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-headline text-title-lg text-primary">Smart Shopping</span>
+          <p class="font-body text-body-md text-on-surface-variant">Built for university students across Pakistan with Cash on Delivery and trusted courier tracking.</p>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 class="font-label text-label-lg text-on-surface mb-1">Shop</h3>
+          <a href="../home/HomePage.html" class="font-body text-body-md text-on-surface-variant hover:text-primary">Home</a>
+          <a href="../categories/ProductCategories.html" class="font-body text-body-md text-on-surface-variant hover:text-primary">Categories</a>
+          <a href="../listing/ProductListing.html" class="font-body text-body-md text-on-surface-variant hover:text-primary">All Products</a>
+          <a href="../wishlist/Wishlist.html" class="font-body text-body-md text-on-surface-variant hover:text-primary">Wishlist</a>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 class="font-label text-label-lg text-on-surface mb-1">Account &amp; Orders</h3>
+          <a href="../profile/CustomerProfile.html" class="font-body text-body-md text-on-surface-variant hover:text-primary">Customer Profile</a>
+          <a href="../tracking/OrderTracking.html" class="font-body text-body-md text-on-surface-variant hover:text-primary">Track Order</a>
+          <a href="../cart/ShoppingCart.html" class="font-body text-body-md text-on-surface-variant hover:text-primary">Shopping Cart</a>
+          <a href="../auth/LoginSignUp.html" class="font-body text-body-md text-on-surface-variant hover:text-primary">Login / Sign Up</a>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 class="font-label text-label-lg text-on-surface mb-1">Portals &amp; Delivery</h3>
+          <a href="../admin/AdminDashboard.html" class="font-body text-body-md text-on-surface-variant hover:text-primary">Admin Dashboard</a>
+          <a href="../delivery/DeliveryStaffDashboard.html" class="font-body text-body-md text-on-surface-variant hover:text-primary">Delivery Staff Dashboard</a>
+          <p class="font-label text-label-md text-primary pt-2">Couriers: TCS • Leopards • Trax</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    let currentLang = 'en';
+    const dict = {
+      en: {
+        brand: 'Smart Shopping',
+        tagline: 'Campus Store PK',
+        nav_home: 'Home',
+        nav_categories: 'Categories',
+        nav_shop: 'Shop',
+        nav_track: 'Track Order',
+        hero_title: 'Smart gear for Pakistani university life.',
+        hero_sub: 'Shop verified campus essentials in PKR with Cash on Delivery to your hostel or home via TCS, Leopards, and Trax.',
+        shop_now: 'Shop Student Deals',
+        sign_in: 'Sign In'
+      },
+      ur: {
+        brand: 'سمارٹ شاپنگ',
+        tagline: 'پاکستانی طلبہ اسٹور',
+        nav_home: 'ہوم',
+        nav_categories: 'اقسام',
+        nav_shop: 'خریداری',
+        nav_track: 'آرڈر ٹریک کریں',
+        hero_title: 'پاکستانی یونیورسٹی طلبہ کے لیے بہترین سامان۔',
+        hero_sub: 'پاکستانی روپے میں کیش آن ڈیلیوری کے ساتھ اپنے ہاسٹل یا گھر پر ٹی سی ایس اور لیپرڈز کے ذریعے سامان منگوائیں۔',
+        shop_now: 'طلبہ ڈیلز دیکھیں',
+        sign_in: 'سائن ان'
+      }
+    };
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'ur' : 'en';
+      document.documentElement.dir = currentLang === 'ur' ? 'rtl' : 'ltr';
+      document.documentElement.lang = currentLang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[currentLang][key]) el.textContent = dict[currentLang][key];
+      });
+    }
+  </script>
+
+
+</body></html>

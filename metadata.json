@@ -1,0 +1,8 @@
+{
+  "name": "Smart Shopping — Campus Store PK",
+  "description": "Campus storefront for Pakistani university students with Cash on Delivery via TCS, Leopards, and Trax.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
